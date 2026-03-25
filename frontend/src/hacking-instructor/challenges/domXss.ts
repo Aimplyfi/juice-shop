@@ -67,7 +67,7 @@ export const DomXssInstruction: ChallengeInstruction = {
     {
       text: 'If you right-click on the search term and inspect that part of the page with your browser, you will see that our `h1`-tag was _actually_ embedded into the page and is not just shown as plain text!',
       fixture: '.noResult',
-      resolved: waitInMs(16000)
+      resolved: waitInMs(13002)
     },
     {
       text: "Let's now try to inject JavaScript. Type `<script>alert(xss)</script>` into the search box now.",
@@ -108,7 +108,7 @@ export const DomXssInstruction: ChallengeInstruction = {
       text:
         'More precisely, this was a **DOM XSS** attack, because your payload was handled and improperly embedded into the page by the application frontend code without even sending it to the server.',
       fixture: '.noResult',
-      resolved: waitInMs(16000)
+      resolved: waitInMs(13002)
     }
   ]
 }

@@ -25,7 +25,7 @@ describe('HintService', () => {
     fakeAsync((service: HintService, httpMock: HttpTestingController) => {
       let res
       service.getAll().subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Hints/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Hints/')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -40,7 +40,7 @@ describe('HintService', () => {
     fakeAsync((service: HintService, httpMock: HttpTestingController) => {
       let res
       service.put(42, {}).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Hints/42')
+      const req = httpMock.expectOne('http://localhost:3002/api/Hints/42')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -55,7 +55,7 @@ describe('HintService', () => {
     fakeAsync((service: HintService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.getAll().subscribe({ next: () => {}, error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/api/Hints/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Hints/')
       req.flush(null, { status: 500, statusText: 'Server Error' })
 
       tick()
@@ -69,7 +69,7 @@ describe('HintService', () => {
     fakeAsync((service: HintService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.put(42, {}).subscribe({ next: () => {}, error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/api/Hints/42')
+      const req = httpMock.expectOne('http://localhost:3002/api/Hints/42')
       req.flush(null, { status: 400, statusText: 'Bad Request' })
 
       tick()

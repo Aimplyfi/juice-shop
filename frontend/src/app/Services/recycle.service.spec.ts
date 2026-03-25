@@ -25,7 +25,7 @@ describe('RecycleService', () => {
     fakeAsync((service: RecycleService, httpMock: HttpTestingController) => {
       let res: any
       service.find().subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Recycles/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Recycles/')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -40,7 +40,7 @@ describe('RecycleService', () => {
     fakeAsync((service: RecycleService, httpMock: HttpTestingController) => {
       let res: any
       service.save(1).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Recycles/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Recycles/')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -55,7 +55,7 @@ describe('RecycleService', () => {
     fakeAsync((service: RecycleService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.find().subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/api/Recycles/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Recycles/')
       req.error(new ErrorEvent('Request failed'), { status: 503, statusText: 'Service Unavailable' })
 
       tick()

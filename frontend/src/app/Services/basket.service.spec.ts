@@ -25,7 +25,7 @@ describe('BasketService', () => {
     fakeAsync((service: BasketService, httpMock: HttpTestingController) => {
       let res: any
       service.find(1).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/basket/1')
+      const req = httpMock.expectOne('http://localhost:3002/rest/basket/1')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('GET')
@@ -38,7 +38,7 @@ describe('BasketService', () => {
     fakeAsync((service: BasketService, httpMock: HttpTestingController) => {
       let res: any
       service.get(1).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/BasketItems/1')
+      const req = httpMock.expectOne('http://localhost:3002/api/BasketItems/1')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('GET')
@@ -51,7 +51,7 @@ describe('BasketService', () => {
     fakeAsync((service: BasketService, httpMock: HttpTestingController) => {
       let res: any
       service.save().subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/BasketItems/')
+      const req = httpMock.expectOne('http://localhost:3002/api/BasketItems/')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('POST')
@@ -64,7 +64,7 @@ describe('BasketService', () => {
     fakeAsync((service: BasketService, httpMock: HttpTestingController) => {
       let res: any
       service.put(1, {}).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/BasketItems/1')
+      const req = httpMock.expectOne('http://localhost:3002/api/BasketItems/1')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('PUT')
@@ -77,7 +77,7 @@ describe('BasketService', () => {
     fakeAsync((service: BasketService, httpMock: HttpTestingController) => {
       let res: any
       service.del(1).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/BasketItems/1')
+      const req = httpMock.expectOne('http://localhost:3002/api/BasketItems/1')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('DELETE')
@@ -90,7 +90,7 @@ describe('BasketService', () => {
     fakeAsync((service: BasketService, httpMock: HttpTestingController) => {
       let res: any
       service.checkout(1).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/basket/1/checkout')
+      const req = httpMock.expectOne('http://localhost:3002/rest/basket/1/checkout')
       req.flush({ orderConfirmation: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('POST')
@@ -103,7 +103,7 @@ describe('BasketService', () => {
     fakeAsync((service: BasketService, httpMock: HttpTestingController) => {
       let res: any
       service.applyCoupon(1, '1234567890').subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/basket/1/coupon/1234567890')
+      const req = httpMock.expectOne('http://localhost:3002/rest/basket/1/coupon/1234567890')
       req.flush({ discount: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('PUT')
@@ -119,7 +119,7 @@ describe('BasketService', () => {
       service.getItemTotal().subscribe((t) => totals.push(t))
 
       service.updateNumberOfCartItems()
-      const req = httpMock.expectOne('http://localhost:3000/rest/basket/42')
+      const req = httpMock.expectOne('http://localhost:3002/rest/basket/42')
       expect(req.request.method).toBe('GET')
       req.flush({
         data: {
@@ -149,7 +149,7 @@ describe('BasketService', () => {
       }
 
       service.updateNumberOfCartItems()
-      const req = httpMock.expectOne('http://localhost:3000/rest/basket/99')
+      const req = httpMock.expectOne('http://localhost:3002/rest/basket/99')
       req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Error' })
       tick()
 

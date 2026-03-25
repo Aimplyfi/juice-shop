@@ -22,7 +22,7 @@ describe('CodeFixesService', () => {
     fakeAsync((service: CodeFixesService, httpMock: HttpTestingController) => {
       let res: any
       service.get('testKey').subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/snippets/fixes/testKey')
+      const req = httpMock.expectOne('http://localhost:3002/snippets/fixes/testKey')
       req.flush('apiResponse')
       tick()
       expect(req.request.method).toBe('GET')
@@ -35,7 +35,7 @@ describe('CodeFixesService', () => {
     fakeAsync((service: CodeFixesService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.get('testKey').subscribe({ next: () => {}, error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/snippets/fixes/testKey')
+      const req = httpMock.expectOne('http://localhost:3002/snippets/fixes/testKey')
       req.flush(null, { status: 500, statusText: 'Server Error' })
 
       tick()
@@ -49,7 +49,7 @@ describe('CodeFixesService', () => {
     fakeAsync((service: CodeFixesService, httpMock: HttpTestingController) => {
       let res: any
       service.check('testChallenge', 1).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/snippets/fixes')
+      const req = httpMock.expectOne('http://localhost:3002/snippets/fixes')
       req.flush('apiResponse')
 
       tick()

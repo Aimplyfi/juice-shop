@@ -25,7 +25,7 @@ describe('TrackOrderService', () => {
     fakeAsync((service: TrackOrderService, httpMock: HttpTestingController) => {
       let res: any
       service.find('5267-f9cd5882f54c75a3').subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/track-order/5267-f9cd5882f54c75a3')
+      const req = httpMock.expectOne('http://localhost:3002/rest/track-order/5267-f9cd5882f54c75a3')
       req.flush('apiResponse')
 
       tick()
@@ -39,7 +39,7 @@ describe('TrackOrderService', () => {
     fakeAsync((service: TrackOrderService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.find('5267-invalid').subscribe({ next: () => {}, error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/track-order/5267-invalid')
+      const req = httpMock.expectOne('http://localhost:3002/rest/track-order/5267-invalid')
       req.flush(null, { status: 404, statusText: 'Not Found' })
 
       tick()

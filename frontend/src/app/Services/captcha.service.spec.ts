@@ -25,7 +25,7 @@ describe('CaptchaService', () => {
     fakeAsync((service: CaptchaService, httpMock: HttpTestingController) => {
       let res: any
       service.getCaptcha().subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/captcha/')
+      const req = httpMock.expectOne('http://localhost:3002/rest/captcha/')
       req.flush('apiResponse')
 
       tick()
@@ -39,7 +39,7 @@ describe('CaptchaService', () => {
     fakeAsync((service: CaptchaService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.getCaptcha().subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/captcha/')
+      const req = httpMock.expectOne('http://localhost:3002/rest/captcha/')
       req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
 
       tick()

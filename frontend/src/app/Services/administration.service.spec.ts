@@ -25,7 +25,7 @@ describe('AdministrationService', () => {
     fakeAsync((service: AdministrationService, httpMock: HttpTestingController) => {
       let res: any
       service.getApplicationVersion().subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/admin/application-version')
+      const req = httpMock.expectOne('http://localhost:3002/rest/admin/application-version')
       req.flush({ version: 'apiResponse' })
       tick()
 
@@ -39,7 +39,7 @@ describe('AdministrationService', () => {
     fakeAsync((service: AdministrationService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.getApplicationVersion().subscribe({ next: () => {}, error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/admin/application-version')
+      const req = httpMock.expectOne('http://localhost:3002/rest/admin/application-version')
       req.flush(null, { status: 500, statusText: 'Server Error' })
 
       tick()

@@ -26,7 +26,7 @@ describe('ChallengeService', () => {
       let res: any
       service.find().subscribe((data) => (res = data))
 
-      const req = httpMock.expectOne('http://localhost:3000/api/Challenges/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Challenges/')
       req.flush({ data: 'apiResponse' })
       tick()
 
@@ -41,7 +41,7 @@ describe('ChallengeService', () => {
       let res: any
       service.continueCode().subscribe((data) => (res = data))
 
-      const req = httpMock.expectOne('http://localhost:3000/rest/continue-code')
+      const req = httpMock.expectOne('http://localhost:3002/rest/continue-code')
       req.flush({ continueCode: 'apiResponse' })
       tick()
 
@@ -56,7 +56,7 @@ describe('ChallengeService', () => {
       let res: any
       service.restoreProgress('CODE').subscribe((data) => (res = data))
 
-      const req = httpMock.expectOne('http://localhost:3000/rest/continue-code/apply/CODE')
+      const req = httpMock.expectOne('http://localhost:3002/rest/continue-code/apply/CODE')
       req.flush({ data: 'apiResponse' })
       tick()
 
@@ -71,7 +71,7 @@ describe('ChallengeService', () => {
       let res: any
       service.continueCodeFindIt().subscribe((data) => (res = data))
 
-      const req = httpMock.expectOne('http://localhost:3000/rest/continue-code-findIt')
+      const req = httpMock.expectOne('http://localhost:3002/rest/continue-code-findIt')
       req.flush({ continueCode: 'apiResponse' })
       tick()
 
@@ -86,7 +86,7 @@ describe('ChallengeService', () => {
       let res: any
       service.restoreProgressFindIt('CODE').subscribe((data) => (res = data))
 
-      const req = httpMock.expectOne('http://localhost:3000/rest/continue-code-findIt/apply/CODE')
+      const req = httpMock.expectOne('http://localhost:3002/rest/continue-code-findIt/apply/CODE')
       req.flush({ data: 'apiResponse' })
       tick()
 
@@ -101,7 +101,7 @@ describe('ChallengeService', () => {
       let res: any
       service.continueCodeFixIt().subscribe((data) => (res = data))
 
-      const req = httpMock.expectOne('http://localhost:3000/rest/continue-code-fixIt')
+      const req = httpMock.expectOne('http://localhost:3002/rest/continue-code-fixIt')
       req.flush({ continueCode: 'apiResponse' })
       tick()
 
@@ -116,7 +116,7 @@ describe('ChallengeService', () => {
       let res: any
       service.restoreProgressFixIt('CODE').subscribe((data) => (res = data))
 
-      const req = httpMock.expectOne('http://localhost:3000/rest/continue-code-fixIt/apply/CODE')
+      const req = httpMock.expectOne('http://localhost:3002/rest/continue-code-fixIt/apply/CODE')
       req.flush({ data: 'apiResponse' })
       tick()
 
@@ -131,7 +131,7 @@ describe('ChallengeService', () => {
       let res: any
       service.repeatNotification('CHALLENGE').subscribe((data) => (res = data))
 
-      const req = httpMock.expectOne(req => req.url === 'http://localhost:3000/rest/repeat-notification')
+      const req = httpMock.expectOne(req => req.url === 'http://localhost:3002/rest/repeat-notification')
       req.flush('apiResponse')
       tick()
 
@@ -146,7 +146,7 @@ describe('ChallengeService', () => {
     fakeAsync((service: ChallengeService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.find().subscribe({ next: () => fail('expected error'), error: e => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/api/Challenges/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Challenges/')
       req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
 
       tick()
@@ -160,7 +160,7 @@ describe('ChallengeService', () => {
     fakeAsync((service: ChallengeService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.continueCode().subscribe({ next: () => fail('expected error'), error: e => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/continue-code')
+      const req = httpMock.expectOne('http://localhost:3002/rest/continue-code')
       req.error(new ErrorEvent('Request failed'), { status: 503, statusText: 'Service Unavailable' })
 
       tick()
@@ -174,7 +174,7 @@ describe('ChallengeService', () => {
     fakeAsync((service: ChallengeService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.continueCodeFindIt().subscribe({ next: () => fail('expected error'), error: e => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/continue-code-findIt')
+      const req = httpMock.expectOne('http://localhost:3002/rest/continue-code-findIt')
       req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
 
       tick()
@@ -188,7 +188,7 @@ describe('ChallengeService', () => {
     fakeAsync((service: ChallengeService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.continueCodeFixIt().subscribe({ next: () => fail('expected error'), error: e => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/continue-code-fixIt')
+      const req = httpMock.expectOne('http://localhost:3002/rest/continue-code-fixIt')
       req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
 
       tick()
@@ -202,7 +202,7 @@ describe('ChallengeService', () => {
     fakeAsync((service: ChallengeService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.restoreProgress('CODE').subscribe({ next: () => fail('expected error'), error: e => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/continue-code/apply/CODE')
+      const req = httpMock.expectOne('http://localhost:3002/rest/continue-code/apply/CODE')
       req.error(new ErrorEvent('Bad Request'), { status: 400, statusText: 'Bad Request' })
 
       tick()
@@ -216,7 +216,7 @@ describe('ChallengeService', () => {
     fakeAsync((service: ChallengeService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.restoreProgressFindIt('CODE').subscribe({ next: () => fail('expected error'), error: e => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/continue-code-findIt/apply/CODE')
+      const req = httpMock.expectOne('http://localhost:3002/rest/continue-code-findIt/apply/CODE')
       req.error(new ErrorEvent('Bad Request'), { status: 400, statusText: 'Bad Request' })
 
       tick()
@@ -230,7 +230,7 @@ describe('ChallengeService', () => {
     fakeAsync((service: ChallengeService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.restoreProgressFixIt('CODE').subscribe({ next: () => fail('expected error'), error: e => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/continue-code-fixIt/apply/CODE')
+      const req = httpMock.expectOne('http://localhost:3002/rest/continue-code-fixIt/apply/CODE')
       req.error(new ErrorEvent('Bad Request'), { status: 400, statusText: 'Bad Request' })
 
       tick()
@@ -244,7 +244,7 @@ describe('ChallengeService', () => {
     fakeAsync((service: ChallengeService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.repeatNotification('X').subscribe({ next: () => fail('expected error'), error: e => { capturedError = e } })
-      const req = httpMock.expectOne(r => r.url === 'http://localhost:3000/rest/repeat-notification')
+      const req = httpMock.expectOne(r => r.url === 'http://localhost:3002/rest/repeat-notification')
       req.error(new ErrorEvent('Service Unavailable'), { status: 503, statusText: 'Service Unavailable' })
 
       tick()

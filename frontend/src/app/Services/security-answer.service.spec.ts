@@ -25,7 +25,7 @@ describe('SecurityAnswerService', () => {
     fakeAsync((service: SecurityAnswerService, httpMock: HttpTestingController) => {
       let res: any
       service.save(null).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/SecurityAnswers/')
+      const req = httpMock.expectOne('http://localhost:3002/api/SecurityAnswers/')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -40,7 +40,7 @@ describe('SecurityAnswerService', () => {
     fakeAsync((service: SecurityAnswerService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.save({ a: 1 }).subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/api/SecurityAnswers/')
+      const req = httpMock.expectOne('http://localhost:3002/api/SecurityAnswers/')
       req.error(new ErrorEvent('Request failed'), { status: 400, statusText: 'Bad Request' })
 
       tick()

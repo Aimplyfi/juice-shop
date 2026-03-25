@@ -25,7 +25,7 @@ describe('QuantityService', () => {
     fakeAsync((service: QuantityService, httpMock: HttpTestingController) => {
       let res
       service.getAll().subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Quantitys/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Quantitys/')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -40,7 +40,7 @@ describe('QuantityService', () => {
     fakeAsync((service: QuantityService, httpMock: HttpTestingController) => {
       let res
       service.put(42, {}).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Quantitys/42')
+      const req = httpMock.expectOne('http://localhost:3002/api/Quantitys/42')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -55,7 +55,7 @@ describe('QuantityService', () => {
     fakeAsync((service: QuantityService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.getAll().subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/api/Quantitys/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Quantitys/')
       req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
 
       tick()
@@ -68,7 +68,7 @@ describe('QuantityService', () => {
     fakeAsync((service: QuantityService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.put(7, {}).subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/api/Quantitys/7')
+      const req = httpMock.expectOne('http://localhost:3002/api/Quantitys/7')
       req.error(new ErrorEvent('Request failed'), { status: 400, statusText: 'Bad Request' })
 
       tick()

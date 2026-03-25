@@ -24,7 +24,7 @@ describe('PaymentService', () => {
     fakeAsync((service: PaymentService, httpMock: HttpTestingController) => {
       let res
       service.get().subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Cards')
+      const req = httpMock.expectOne('http://localhost:3002/api/Cards')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('GET')
@@ -37,7 +37,7 @@ describe('PaymentService', () => {
     fakeAsync((service: PaymentService, httpMock: HttpTestingController) => {
       let res
       service.getById(1).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Cards/1')
+      const req = httpMock.expectOne('http://localhost:3002/api/Cards/1')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('GET')
@@ -50,7 +50,7 @@ describe('PaymentService', () => {
     fakeAsync((service: PaymentService, httpMock: HttpTestingController) => {
       let res
       service.save({}).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Cards/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Cards/')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('POST')
@@ -63,7 +63,7 @@ describe('PaymentService', () => {
     fakeAsync((service: PaymentService, httpMock: HttpTestingController) => {
       let res
       service.del(1).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Cards/1')
+      const req = httpMock.expectOne('http://localhost:3002/api/Cards/1')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('DELETE')
@@ -76,7 +76,7 @@ describe('PaymentService', () => {
     fakeAsync((service: PaymentService, httpMock: HttpTestingController) => {
       let errorResponse: any
       service.get().subscribe({ next: () => {}, error: (err) => (errorResponse = err) })
-      const req = httpMock.expectOne('http://localhost:3000/api/Cards')
+      const req = httpMock.expectOne('http://localhost:3002/api/Cards')
       req.flush(null, { status: 500, statusText: 'Server Error' })
 
       tick()
@@ -90,7 +90,7 @@ describe('PaymentService', () => {
     fakeAsync((service: PaymentService, httpMock: HttpTestingController) => {
       let errorResponse: any
       service.save({}).subscribe({ next: () => {}, error: (err) => (errorResponse = err) })
-      const req = httpMock.expectOne('http://localhost:3000/api/Cards/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Cards/')
       req.error(new ErrorEvent('Network'))
 
       tick()

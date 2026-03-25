@@ -25,7 +25,7 @@ describe('LanguagesService', () => {
       let res: any
       service.getLanguages().subscribe((data) => (res = data))
 
-      const req = httpMock.expectOne('http://localhost:3000/rest/languages')
+      const req = httpMock.expectOne('http://localhost:3002/rest/languages')
       req.flush('apiResponse')
 
       tick()
@@ -41,7 +41,7 @@ describe('LanguagesService', () => {
     fakeAsync((service: LanguagesService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.getLanguages().subscribe({ next: () => {}, error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/languages')
+      const req = httpMock.expectOne('http://localhost:3002/rest/languages')
       req.flush(null, { status: 503, statusText: 'Service Unavailable' })
 
       tick()

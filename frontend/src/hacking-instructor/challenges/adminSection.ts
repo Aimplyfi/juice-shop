@@ -85,12 +85,12 @@ export const AdminSectionInstruction: ChallengeInstruction = {
     {
       text: '🎉 Congratulations! You successfully accessed the admin section!',
       fixture: 'app-navbar',
-      resolved: waitInMs(6000)
+      resolved: waitInMs(3002)
     },
     {
       text: 'Most often, it is harder to find the tech stack. Instead of guessing common admin paths, another approach would be to use the developer tools. In this case, you would notice many "ng" references, which hint towards Angular. By understanding routes and paths in Angular, you could open the debugger, inspect the JavaScript files for paths, and find /administration.',
       fixture: 'app-navbar',
-      resolved: waitInMs(16000)
+      resolved: waitInMs(13002)
     },
     {
       text: 'Always keep your eyes open when inspecting a website. Once you have identified the technologies used, leverage them to your advantage, and do not forget to read the docs!',

@@ -24,7 +24,7 @@ describe('DataSubjectService', () => {
     fakeAsync((service: DataSubjectService, httpMock: HttpTestingController) => {
       let res: any
       service.erase({}).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/user/erasure-request')
+      const req = httpMock.expectOne('http://localhost:3002/rest/user/erasure-request')
       req.flush('apiResponse')
 
       tick()
@@ -39,7 +39,7 @@ describe('DataSubjectService', () => {
     fakeAsync((service: DataSubjectService, httpMock: HttpTestingController) => {
       let res: any
       service.dataExport(1).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/user/data-export')
+      const req = httpMock.expectOne('http://localhost:3002/rest/user/data-export')
       req.flush('apiResponse')
 
       tick()
@@ -54,7 +54,7 @@ describe('DataSubjectService', () => {
     fakeAsync((service: DataSubjectService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.erase({ foo: 'bar' }).subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/user/erasure-request')
+      const req = httpMock.expectOne('http://localhost:3002/rest/user/erasure-request')
       req.error(new ErrorEvent('Request failed'), { status: 400, statusText: 'Bad Request' })
 
       tick()
@@ -67,7 +67,7 @@ describe('DataSubjectService', () => {
     fakeAsync((service: DataSubjectService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.dataExport({ id: 1 }).subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/user/data-export')
+      const req = httpMock.expectOne('http://localhost:3002/rest/user/data-export')
       req.error(new ErrorEvent('Request failed'), { status: 503, statusText: 'Service Unavailable' })
 
       tick()

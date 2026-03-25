@@ -25,7 +25,7 @@ describe('ProductReviewService', () => {
     fakeAsync((service: ProductReviewService, httpMock: HttpTestingController) => {
       let res: any
       service.get(42).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/products/42/reviews')
+      const req = httpMock.expectOne('http://localhost:3002/rest/products/42/reviews')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -39,7 +39,7 @@ describe('ProductReviewService', () => {
     fakeAsync((service: ProductReviewService, httpMock: HttpTestingController) => {
       let res: any
       service.create(42, { message: 'A', author: 'B' }).subscribe((data: any) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/products/42/reviews')
+      const req = httpMock.expectOne('http://localhost:3002/rest/products/42/reviews')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -54,7 +54,7 @@ describe('ProductReviewService', () => {
     fakeAsync((service: ProductReviewService, httpMock: HttpTestingController) => {
       let res: any
       service.patch(null as unknown as { id: string, message: string }).subscribe((data: any) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/products/reviews')
+      const req = httpMock.expectOne('http://localhost:3002/rest/products/reviews')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -69,7 +69,7 @@ describe('ProductReviewService', () => {
     fakeAsync((service: ProductReviewService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.get(42).subscribe({ next: () => {}, error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/products/42/reviews')
+      const req = httpMock.expectOne('http://localhost:3002/rest/products/42/reviews')
       req.flush(null, { status: 500, statusText: 'Server Error' })
 
       tick()
@@ -83,7 +83,7 @@ describe('ProductReviewService', () => {
     fakeAsync((service: ProductReviewService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.create(42, { message: 'A', author: 'B' }).subscribe({ next: () => {}, error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/products/42/reviews')
+      const req = httpMock.expectOne('http://localhost:3002/rest/products/42/reviews')
       req.flush(null, { status: 400, statusText: 'Bad Request' })
 
       tick()
@@ -97,7 +97,7 @@ describe('ProductReviewService', () => {
     fakeAsync((service: ProductReviewService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.patch(null as unknown as { id: string, message: string }).subscribe({ next: () => {}, error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/products/reviews')
+      const req = httpMock.expectOne('http://localhost:3002/rest/products/reviews')
       req.flush(null, { status: 404, statusText: 'Not Found' })
 
       tick()

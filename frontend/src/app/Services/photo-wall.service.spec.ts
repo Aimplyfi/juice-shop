@@ -24,7 +24,7 @@ describe('PhotoWallService', () => {
     fakeAsync((service: PhotoWallService, httpMock: HttpTestingController) => {
       let res
       service.get().subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/memories/')
+      const req = httpMock.expectOne('http://localhost:3002/rest/memories/')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('GET')
@@ -37,7 +37,7 @@ describe('PhotoWallService', () => {
     fakeAsync((service: PhotoWallService, httpMock: HttpTestingController) => {
       let res
       service.addMemory('str', new File([''], 'image')).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/memories')
+      const req = httpMock.expectOne('http://localhost:3002/rest/memories')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('POST')
@@ -50,7 +50,7 @@ describe('PhotoWallService', () => {
     fakeAsync((service: PhotoWallService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.get().subscribe({ next: () => {}, error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/memories/')
+      const req = httpMock.expectOne('http://localhost:3002/rest/memories/')
       req.flush(null, { status: 503, statusText: 'Service Unavailable' })
 
       tick()
@@ -64,7 +64,7 @@ describe('PhotoWallService', () => {
     fakeAsync((service: PhotoWallService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.addMemory('str', new File([''], 'image')).subscribe({ next: () => {}, error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/memories')
+      const req = httpMock.expectOne('http://localhost:3002/rest/memories')
       req.flush(null, { status: 400, statusText: 'Bad Request' })
 
       tick()

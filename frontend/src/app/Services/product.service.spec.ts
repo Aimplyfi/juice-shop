@@ -25,7 +25,7 @@ describe('ProductService', () => {
     fakeAsync((service: ProductService, httpMock: HttpTestingController) => {
       let res: any
       service.search('1').subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/products/search?q=1')
+      const req = httpMock.expectOne('http://localhost:3002/rest/products/search?q=1')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -39,7 +39,7 @@ describe('ProductService', () => {
     fakeAsync((service: ProductService, httpMock: HttpTestingController) => {
       let res: any
       service.find(null).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Products/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Products/')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -54,7 +54,7 @@ describe('ProductService', () => {
     fakeAsync((service: ProductService, httpMock: HttpTestingController) => {
       let res: any
       service.get(1).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Products/1?d=' + encodeURIComponent(new Date().toDateString()))
+      const req = httpMock.expectOne('http://localhost:3002/api/Products/1?d=' + encodeURIComponent(new Date().toDateString()))
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -68,7 +68,7 @@ describe('ProductService', () => {
     fakeAsync((service: ProductService, httpMock: HttpTestingController) => {
       let errorResponse: any
       service.search('1').subscribe({ next: () => {}, error: (err) => (errorResponse = err) })
-      const req = httpMock.expectOne('http://localhost:3000/rest/products/search?q=1')
+      const req = httpMock.expectOne('http://localhost:3002/rest/products/search?q=1')
       req.flush(null, { status: 500, statusText: 'Server Error' })
 
       tick()
@@ -82,7 +82,7 @@ describe('ProductService', () => {
     fakeAsync((service: ProductService, httpMock: HttpTestingController) => {
       let errorResponse: any
       service.get(1).subscribe({ next: () => {}, error: (err) => (errorResponse = err) })
-      const req = httpMock.expectOne('http://localhost:3000/api/Products/1?d=' + encodeURIComponent(new Date().toDateString()))
+      const req = httpMock.expectOne('http://localhost:3002/api/Products/1?d=' + encodeURIComponent(new Date().toDateString()))
       req.error(new ErrorEvent('Network error'))
 
       tick()

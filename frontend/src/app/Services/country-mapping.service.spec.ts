@@ -26,7 +26,7 @@ describe('CountryMappingService', () => {
       let res: any
       service.getCountryMapping().subscribe((data) => (res = data))
 
-      const req = httpMock.expectOne('http://localhost:3000/rest/country-mapping')
+      const req = httpMock.expectOne('http://localhost:3002/rest/country-mapping')
       req.flush('apiResponse')
 
       tick()
@@ -43,7 +43,7 @@ describe('CountryMappingService', () => {
       let capturedError: any
       service.getCountryMapping().subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
 
-      const req = httpMock.expectOne('http://localhost:3000/rest/country-mapping')
+      const req = httpMock.expectOne('http://localhost:3002/rest/country-mapping')
       req.error(new ErrorEvent('Request failed'), { status: 503, statusText: 'Service Unavailable' })
 
       tick()

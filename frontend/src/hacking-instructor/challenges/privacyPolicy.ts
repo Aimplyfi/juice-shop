@@ -35,7 +35,7 @@ export const PrivacyPolicyInstruction: ChallengeInstruction = {
     {
       text: '🎉 That was super easy, right? This challenge is a bit of a joke actually, because nobody reads any fine print online... 🙈',
       fixture: 'app-navbar',
-      resolved: waitInMs(60000)
+      resolved: waitInMs(30020)
     }
   ]
 }

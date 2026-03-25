@@ -25,7 +25,7 @@ describe('SecurityQuestionService', () => {
     fakeAsync((service: SecurityQuestionService, httpMock: HttpTestingController) => {
       let res: any
       service.find(null).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/SecurityQuestions/')
+      const req = httpMock.expectOne('http://localhost:3002/api/SecurityQuestions/')
       req.flush({ data: 'apiResponse' })
       tick()
 
@@ -40,7 +40,7 @@ describe('SecurityQuestionService', () => {
     fakeAsync((service: SecurityQuestionService, httpMock: HttpTestingController) => {
       let res: any
       service.findBy('x@y.z').subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/rest/user/security-question?email=x@y.z')
+      const req = httpMock.expectOne('http://localhost:3002/rest/user/security-question?email=x@y.z')
       req.flush({ question: 'apiResponse' })
       tick()
 
@@ -54,7 +54,7 @@ describe('SecurityQuestionService', () => {
     fakeAsync((service: SecurityQuestionService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.findBy('e@x.ample').subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/rest/user/security-question?email=e@x.ample')
+      const req = httpMock.expectOne('http://localhost:3002/rest/user/security-question?email=e@x.ample')
       req.error(new ErrorEvent('Request failed'), { status: 404, statusText: 'Not Found' })
 
       tick()

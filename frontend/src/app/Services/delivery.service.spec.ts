@@ -24,7 +24,7 @@ describe('DeliveryService', () => {
     fakeAsync((service: DeliveryService, httpMock: HttpTestingController) => {
       let res
       service.get().subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Deliverys')
+      const req = httpMock.expectOne('http://localhost:3002/api/Deliverys')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('GET')
@@ -37,7 +37,7 @@ describe('DeliveryService', () => {
     fakeAsync((service: DeliveryService, httpMock: HttpTestingController) => {
       let res
       service.getById(1).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Deliverys/1')
+      const req = httpMock.expectOne('http://localhost:3002/api/Deliverys/1')
       req.flush({ data: 'apiResponse' })
       tick()
       expect(req.request.method).toBe('GET')
@@ -50,7 +50,7 @@ describe('DeliveryService', () => {
     fakeAsync((service: DeliveryService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.get().subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/api/Deliverys')
+      const req = httpMock.expectOne('http://localhost:3002/api/Deliverys')
       req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
 
       tick()
@@ -63,7 +63,7 @@ describe('DeliveryService', () => {
     fakeAsync((service: DeliveryService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.getById(1).subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/api/Deliverys/1')
+      const req = httpMock.expectOne('http://localhost:3002/api/Deliverys/1')
       req.error(new ErrorEvent('Not Found'), { status: 404, statusText: 'Not Found' })
 
       tick()

@@ -25,7 +25,7 @@ describe('FeedbackService', () => {
     fakeAsync((service: FeedbackService, httpMock: HttpTestingController) => {
       let res: any
       service.find(null).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Feedbacks/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Feedbacks/')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -40,7 +40,7 @@ describe('FeedbackService', () => {
     fakeAsync((service: FeedbackService, httpMock: HttpTestingController) => {
       let res: any
       service.del(1).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Feedbacks/1')
+      const req = httpMock.expectOne('http://localhost:3002/api/Feedbacks/1')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -54,7 +54,7 @@ describe('FeedbackService', () => {
     fakeAsync((service: FeedbackService, httpMock: HttpTestingController) => {
       let res: any
       service.save(null).subscribe((data) => (res = data))
-      const req = httpMock.expectOne('http://localhost:3000/api/Feedbacks/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Feedbacks/')
       req.flush({ data: 'apiResponse' })
 
       tick()
@@ -69,7 +69,7 @@ describe('FeedbackService', () => {
     fakeAsync((service: FeedbackService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.find(null).subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/api/Feedbacks/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Feedbacks/')
       req.error(new ErrorEvent('Request failed'), { status: 500, statusText: 'Internal Server Error' })
 
       tick()
@@ -82,7 +82,7 @@ describe('FeedbackService', () => {
     fakeAsync((service: FeedbackService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.save({ foo: 'bar' }).subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/api/Feedbacks/')
+      const req = httpMock.expectOne('http://localhost:3002/api/Feedbacks/')
       req.error(new ErrorEvent('Bad Request'), { status: 400, statusText: 'Bad Request' })
 
       tick()
@@ -95,7 +95,7 @@ describe('FeedbackService', () => {
     fakeAsync((service: FeedbackService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.del(1).subscribe({ next: () => fail('expected error'), error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/api/Feedbacks/1')
+      const req = httpMock.expectOne('http://localhost:3002/api/Feedbacks/1')
       req.error(new ErrorEvent('Not Found'), { status: 404, statusText: 'Not Found' })
 
       tick()

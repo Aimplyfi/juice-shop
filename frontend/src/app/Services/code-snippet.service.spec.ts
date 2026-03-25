@@ -26,7 +26,7 @@ describe('CodeSnippetService', () => {
       let res: any
       service.get('testChallenge').subscribe((data) => (res = data))
 
-      const req = httpMock.expectOne('http://localhost:3000/snippets/testChallenge')
+      const req = httpMock.expectOne('http://localhost:3002/snippets/testChallenge')
       req.flush({ snippet: 'apiResponse' })
       tick()
 
@@ -40,7 +40,7 @@ describe('CodeSnippetService', () => {
     fakeAsync((service: CodeSnippetService, httpMock: HttpTestingController) => {
       let capturedError: any
       service.get('missing').subscribe({ next: () => {}, error: (e) => { capturedError = e } })
-      const req = httpMock.expectOne('http://localhost:3000/snippets/missing')
+      const req = httpMock.expectOne('http://localhost:3002/snippets/missing')
       req.flush(null, { status: 404, statusText: 'Not Found' })
 
       tick()
